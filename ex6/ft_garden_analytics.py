@@ -34,8 +34,10 @@ class Plant:
         return self._age
 
     def grow(self, amount: float = 0.8) -> None:
-        self.set_height(self._height + amount, False)
-        self._height = round(self._height, 1)
+        new_height = self._height + amount
+        if new_height >= 0:
+            new_height = round(new_height, 1)
+        self.set_height(new_height, False)
         self._stats.add_grow()
 
     def age(self, days: int = 1) -> None:
